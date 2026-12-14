@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #080B0E;
+  --color-petroleum: #064D56;
+  --color-teal: #00B8B0;
+  --color-coral: #FF655D;
+  --color-bioluminescent: #39ED9C;
+  --color-cyan: #43CEE8;
+  --color-lavender: #C8A7E8;
+  --color-peach: #F4C3B6;
+  --color-ivory: #F1EFE8;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #080B0E;
+    color: #F1EFE8;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Subtle archival film grain overlay */
+.film-grain {
+  background-image: radial-gradient(rgba(241, 239, 232, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Flowing luminescence keyframes for hero cyber-organic sculpture */
+@keyframes floatBreath {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(8px, -14px, 0) scale(1.022) rotate(0.6deg);
+  }
+  66% {
+    transform: translate3d(-6px, 6px, 0) scale(1.01) rotate(-0.4deg);
+  }
+}
+
+@keyframes auraDrift {
+  0%, 100% {
+    opacity: 0.34;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.54;
+    transform: translate3d(-18px, 12px, 0) scale(1.08);
+  }
+}
+
+@keyframes ribbonFlow {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    stroke-dashoffset: -360;
+    opacity: 0.25;
+  }
+}
+
+.animate-float-breath {
+  animation: floatBreath 15s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-aura-drift {
+  animation: auraDrift 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-ribbon-flow {
+  stroke-dasharray: 90 120;
+  animation: ribbonFlow 14s linear infinite;
+}
+
+/* Controlled chromatic shift for exhibition plates */
+.exhibition-plate img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.exhibition-plate:hover img {
+  transform: scale(1.045);
+  filter: contrast(1.06) saturate(1.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-breath,
+  .animate-aura-drift,
+  .animate-ribbon-flow {
+    animation: none !important;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

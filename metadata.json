@@ -1,0 +1,6 @@
+{
+  "name": "Center for AI Epistemics and Human Flourishing",
+  "description": "An experimental interdisciplinary research center within the Institute for Human Flourishing exploring AI as an epistemic instrument for human knowledge, wisdom, and flourishing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
